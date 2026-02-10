@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snoop Retro - Tienda Exclusiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, hwb(0 100% 0%) 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #ffffff, #c4c4c4, #ffffff);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.964)4)4)4);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid #28ffd4;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #28ffd4, #006d57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgb(255, 255, 255);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #d7d7d7, #ffffff);
+            border: 2px solid #28ffd4;
+            color: #28ffd4;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #28ffd4, #008b86);
+            color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 61, 57, 0.5);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #28ffd4, #008b86);
+            color: #000000;
+        }
+
+        /* Container principal */
+        .main-container {
+            margin-top: 100px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Secciones */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #28ffd4, #008b86);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Grid de productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            border: 2px solid #444444;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #28ffd4;
+            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #3d3d3d, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #888888;
+            text-align: center;
+            padding: 1rem;
+            border-bottom: 2px solid #444444;
+            position: relative;
+        }
+
+        .product-image::before {
+            content: "📷";
+            font-size: 3rem;
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #28ffd4;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: #cccccc;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .price-editable {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            border: 1px dashed #00ff88;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #28ffd4, #008b86);
+            border: none;
+            color: #000000;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(135deg, #008b86, #28ffd4);
+            transform: scale(1.05);
+        }
+
+        /* Sección de Inicio */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(255, 153, 0, 0.05));
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #008b86, #008b86, #008b86);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-text {
+            color: #008b86;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000000;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 3px solid #008b86;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .nav-buttons {
+                flex-wrap: wrap;
+            }
+
+            .nav-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Indicador de sección */
+        .section-indicator {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #008b86;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo"> SNOOP RETRO</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('inicio')">🏠 Inicio</button>
+                <button class="nav-btn" onclick="showSection('tenis')">👟 Tenis</button>
+                <button class="nav-btn" onclick="showSection('ropa')">👕 Ropa</button>
+                <button class="nav-btn" onclick="showSection('perfumes')">🧴 Perfumes</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- SECCIÓN INICIO -->
+        <div id="inicio" class="section active">
+            <div class="hero-section">
+                <h1 class="hero-title">SNOOP RETRO</h1>
+                <p class="hero-subtitle">Tu destino para lo retro y exclusivo</p>
+                <p style="color: #cccccc; max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                    Descubre nuestra colección exclusiva de tenis retro, ropa urbana de alta calidad 
+                    y perfumes árabes auténticos. Estilo, calidad y originalidad en un solo lugar.
+                </p>
+                
+                <div class="hero-features">
+                    <div class="feature">
+                        <div class="feature-icon">👟</div>
+                        <div class="feature-text">Tenis Retro</div>
+                        <p style="color: #888; margin-top: 0.5rem;">Ediciones Limitadas</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👕</div>
+                        <div class="feature-text">Ropa Exclusiva</div>
+                        <p style="color: #888; margin-top: 0.5rem;">Estilo Urbano</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🧴</div>
+                        <div class="feature-text">Perfumes Premium</div>
+                        <p style="color: #888; margin-top: 0.5rem;">Fragancias Árabes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN TENIS -->
+        <div id="tenis" class="section">
+            <h2 class="section-title">👟 Colección de Tenis Retro</h2>
+            <div class="section-indicator">Sección 2 de 4 | Navega usando los botones superiores</div>
+            
+            <div class="products-grid">
+                <!-- Producto 1: Air Jordan Retro 4 Bred -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Air Jordan Retro 4 Bred</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Air Jordan Retro 4 "Bred"</div>
+                        <div class="product-description">Negro con detalles en rojo. Edición clásica icónica de 1989.</div>
+                        <div class="product-price">$<span class="price-editable">299.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 2: Air Jordan Retro 4 White Cement -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Air Jordan Retro 4 White Cement</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Air Jordan Retro 4 "White Cement"</div>
+                        <div class="product-description">Blanco con detalles cement grey. Un clásico atemporal.</div>
+                        <div class="product-price">$<span class="price-editable">289.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 3: Air Jordan Retro 4 Fire Red -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Air Jordan Retro 4 Fire Red</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Air Jordan Retro 4 "Fire Red"</div>
+                        <div class="product-description">Blanco con detalles en rojo fuego. Estilo retro puro.</div>
+                        <div class="product-price">$<span class="price-editable">285.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 4: Air Jordan Retro 4 Military Blue -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Air Jordan Retro 4 Military Blue</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Air Jordan Retro 4 "Military Blue"</div>
+                        <div class="product-description">Blanco con azul militar. Elegancia y deportividad.</div>
+                        <div class="product-price">$<span class="price-editable">279.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 5: Air Jordan Retro 4 Thunder -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Air Jordan Retro 4 Thunder</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Air Jordan Retro 4 "Thunder"</div>
+                        <div class="product-description">Negro con detalles amarillos. Energía y estilo urbano.</div>
+                        <div class="product-price">$<span class="price-editable">295.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 6: Air Jordan Retro 4 Cool Grey -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Air Jordan Retro 4 Cool Grey</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Air Jordan Retro 4 "Cool Grey"</div>
+                        <div class="product-description">Gris elegante con detalles sutiles. Versatilidad máxima.</div>
+                        <div class="product-price">$<span class="price-editable">275.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN ROPA -->
+        <div id="ropa" class="section">
+            <h2 class="section-title">👕 Colección de Ropa</h2>
+            <div class="section-indicator">Sección 3 de 4 | Navega usando los botones superiores</div>
+            
+            <div class="products-grid">
+                <!-- Producto 1: Sudadera -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Sudadera Retro</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Sudadera Retro Premium</div>
+                        <div class="product-description">Algodón 100%. Diseño vintage con logo bordado.</div>
+                        <div class="product-price">$<span class="price-editable">79.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 2: Chaqueta -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Chaqueta Bomber</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Chaqueta Bomber Clásica</div>
+                        <div class="product-description">Estilo urbano. Material resistente y cómodo.</div>
+                        <div class="product-price">$<span class="price-editable">149.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 3: Camiseta -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Camiseta Oversized</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Camiseta Oversized</div>
+                        <div class="product-description">Corte holgado. Diseño minimalista y moderno.</div>
+                        <div class="product-price">$<span class="price-editable">39.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 4: Pantalón -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Pantalón Cargo</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Pantalón Cargo Urban</div>
+                        <div class="product-description">Múltiples bolsillos. Estilo streetwear auténtico.</div>
+                        <div class="product-price">$<span class="price-editable">89.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 5: Gorra -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Gorra Snapback</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Gorra Snapback Retro</div>
+                        <div class="product-description">Ajuste perfecto. Logo bordado en 3D.</div>
+                        <div class="product-price">$<span class="price-editable">34.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 6: Joggers -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Joggers Premium</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Joggers Premium Cotton</div>
+                        <div class="product-description">Comodidad total. Cintura elástica con cordón.</div>
+                        <div class="product-price">$<span class="price-editable">69.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN PERFUMES -->
+        <div id="perfumes" class="section">
+            <h2 class="section-title">🧴 Perfumes Árabes Premium</h2>
+            <div class="section-indicator">Sección 4 de 4 | Navega usando los botones superiores</div>
+            
+            <div class="products-grid">
+                <!-- Producto 1: Oud Wood -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Oud Wood Intense</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Oud Wood Intense</div>
+                        <div class="product-description">Fragancia oriental con oud auténtico. Larga duración.</div>
+                        <div class="product-price">$<span class="price-editable">189.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 2: Bakhoor -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Bakhoor Royal</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Bakhoor Royal Premium</div>
+                        <div class="product-description">Incienso árabe de lujo. Aroma profundo y místico.</div>
+                        <div class="product-price">$<span class="price-editable">129.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 3: Amouage -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Amouage Reflection</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Amouage Reflection Man</div>
+                        <div class="product-description">Elegancia pura. Notas florales y especiadas.</div>
+                        <div class="product-price">$<span class="price-editable">299.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 4: Rasasi -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Rasasi Hawas</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Rasasi Hawas</div>
+                        <div class="product-description">Frescura acuática con toques especiados orientales.</div>
+                        <div class="product-price">$<span class="price-editable">79.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 5: Ajmal -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Ajmal Dahn Al Oudh</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Ajmal Dahn Al Oudh Moattaq</div>
+                        <div class="product-description">Aceite de oud puro. Fragancia intensa y duradera.</div>
+                        <div class="product-price">$<span class="price-editable">249.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 6: Al Haramain -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Al Haramain Amber Oud</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Al Haramain Amber Oud Gold</div>
+                        <div class="product-description">Mezcla de ámbar y oud. Sofisticación árabe.</div>
+                        <div class="product-price">$<span class="price-editable">159.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 7: Lattafa -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Lattafa Fakhar</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Lattafa Fakhar Black</div>
+                        <div class="product-description">Notas amaderadas y dulces. Masculinidad refinada.</div>
+                        <div class="product-price">$<span class="price-editable">69.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 8: Swiss Arabian -->
+                <div class="product-card">
+                    <div class="product-image">
+                        Arrastra tu imagen aquí<br>
+                        <small>Swiss Arabian Shaghaf Oud</small>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Swiss Arabian Shaghaf Oud</div>
+                        <div class="product-description">Oud ahumado con especias. Pasión en una botella.</div>
+                        <div class="product-price">$<span class="price-editable">119.99</span></div>
+                        <button class="add-to-cart-btn">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 1.5rem; color: #ffcc00; margin-bottom: 1rem;">👟 SNOOP RETRO</p>
+            <p style="color: #888;">Estilo. Calidad. Exclusividad.</p>
+            <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">© 2025 Snoop Retro. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Función para cambiar de sección
+        function showSection(sectionName) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionName).classList.add('active');
+
+            // Actualizar botones activos
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Scroll al inicio
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Hacer los precios editables al hacer clic
+        document.addEventListener('DOMContentLoaded', function() {
+            const priceElements = document.querySelectorAll('.price-editable');
+            
+            priceElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    const currentPrice = this.textContent;
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.value = currentPrice;
+                    input.style.width = '80px';
+                    input.style.background = 'rgba(0, 255, 136, 0.2)';
+                    input.style.border = '1px solid #00ff88';
+                    input.style.color = '#00ff88';
+                    input.style.padding = '2px 5px';
+                    input.style.borderRadius = '3px';
+                    
+                    this.parentNode.replaceChild(input, this);
+                    input.focus();
+                    input.select();
+                    
+                    input.addEventListener('blur', function() {
+                        const span = document.createElement('span');
+                        span.className = 'price-editable';
+                        span.textContent = this.value;
+                        this.parentNode.replaceChild(span, this);
+                        
+                        // Re-añadir el event listener
+                        span.addEventListener('click', arguments.callee);
+                    });
+                    
+                    input.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            this.blur();
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
